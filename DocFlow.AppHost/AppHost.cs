@@ -10,4 +10,6 @@ var keycloak = builder.AddDockerfile("keycloak", "../keycloak")
     .WithEnvironment("KC_HOSTNAME_STRICT", "false")
     .WithVolume("keycloak-data", "/opt/keycloak/data");
 
+builder.AddProject<Projects.DocFlow,Worker>("docflow,worker");
+
 builder.Build().Run();
