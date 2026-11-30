@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="DocFlow.API/DocFlow.API.csproj" />
+  <Project Path="DocFlow.AppHost/DocFlow.AppHost.csproj" />
+</Solution>

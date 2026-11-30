@@ -1,0 +1,6 @@
+@DocFlow.API_HostAddress = http://localhost:5047
+
+GET {{DocFlow.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
