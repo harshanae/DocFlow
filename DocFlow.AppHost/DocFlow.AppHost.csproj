@@ -1,4 +1,4 @@
-<Project Sdk="Aspire.AppHost.Sdk/13.2.4">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
@@ -8,14 +8,17 @@
     <UserSecretsId>3c43aa8f-f9d5-425b-b7d9-a006922c045d</UserSecretsId>
   </PropertyGroup>
 
-  <ItemGroup>
+<ItemGroup>
+	<PackageReference Include="Aspire.Hosting.AppHost" Version="17.0.0" />
+	<PackageReference Include="Aspire.Hosting.Dotnet" Version="17.0.0" />
     <PackageReference Include="Aspire.Hosting.Azure.Storage" Version="17.0.0" />
     <PackageReference Include="Aspire.Hosting.PostgreSQL" Version="17.0.0" />
     <PackageReference Include="Aspire.Hosting.RabbitMQ" Version="17.0.0" />
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\DocFlow,Worker\DocFlow,Worker.csproj" />
+    <ProjectReference Include="..\DocFlow.Worker\DocFlow.Worker.csproj" />
+    <ProjectReference Include="..\DocFlow.API\DocFlow.API.csproj" />
   </ItemGroup>
 
 </Project>

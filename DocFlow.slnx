@@ -1,5 +1,6 @@
 <Solution>
-  <Project Path="DocFlow,Worker/DocFlow,Worker.csproj" />
+  <Project Path="DocFlow.Worker/DocFlow.Worker.csproj" />
   <Project Path="DocFlow.API/DocFlow.API.csproj" />
   <Project Path="DocFlow.AppHost/DocFlow.AppHost.csproj" />
+  <Project Path="DocFlow.ServiceDefaults/DocFlow.ServiceDefaults.csproj" Id="bbcb5a44-2208-402b-91ac-76a81de12bcf" />
 </Solution>
