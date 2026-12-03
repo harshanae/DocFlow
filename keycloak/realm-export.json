@@ -1,0 +1,213 @@
+{
+  "realm": "docflow",
+  "enabled": true,
+  "revokeRefreshToken": true,
+  "refreshTokenMaxReuse": 0,
+  "accessTokenLifespan": 300,
+  "roles": {
+    "realm": [
+      {
+        "name": "ApClerk",
+        "description": "Accounts Payable clerk: upload, read, and review documents"
+      },
+      {
+        "name": "TenantAdmin",
+        "description": "Tenant administrator: full tenant management and dead-letter replay"
+      }
+    ]
+  },
+  "clientScopes": [
+    {
+      "name": "documents:read",
+      "description": "Read documents and extraction results",
+      "protocol": "openid-connect",
+      "attributes": {
+        "include.in.token.scope": "true",
+        "display.on.consent.screen": "false"
+      }
+    },
+    {
+      "name": "documents:write",
+      "description": "Upload documents for processing",
+      "protocol": "openid-connect",
+      "attributes": {
+        "include.in.token.scope": "true",
+        "display.on.consent.screen": "false"
+      }
+    },
+    {
+      "name": "review:write",
+      "description": "Submit human review corrections",
+      "protocol": "openid-connect",
+      "attributes": {
+        "include.in.token.scope": "true",
+        "display.on.consent.screen": "false"
+      }
+    },
+    {
+      "name": "tenant_id",
+      "description": "Maps user tenant_id attribute into JWT claims",
+      "protocol": "openid-connect",
+      "attributes": {
+        "include.in.token.scope": "false",
+        "display.on.consent.screen": "false"
+      },
+      "protocolMappers": [
+        {
+          "name": "tenant-id-attribute-mapper",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-usermodel-attribute-mapper",
+          "consentRequired": false,
+          "config": {
+            "user.attribute": "tenant_id",
+            "claim.name": "tenant_id",
+            "jsonType.label": "String",
+            "id.token.claim": "true",
+            "access.token.claim": "true",
+            "userinfo.token.claim": "true"
+          }
+        }
+      ]
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "docflow-swagger",
+      "name": "DocFlow Interactive UI (PKCE)",
+      "enabled": true,
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "redirectUris": [
+        "http://localhost:*",
+        "https://localhost:*"
+      ],
+      "webOrigins": [
+        "+"
+      ],
+      "attributes": {
+        "pkce.code.challenge.method": "S256"
+      },
+      "defaultClientScopes": [
+        "profile",
+        "email",
+        "roles",
+        "tenant_id",
+        "documents:read",
+        "documents:write",
+        "review:write"
+      ]
+    },
+    {
+      "clientId": "docflow-m2m-a",
+      "name": "Tenant A ERP / k6 M2M Client",
+      "enabled": true,
+      "publicClient": false,
+      "secret": "${env.DOCFLOW_M2M_A_SECRET}",
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true,
+      "defaultClientScopes": [
+        "documents:read",
+        "documents:write"
+      ],
+      "protocolMappers": [
+        {
+          "name": "hardcoded-tenant-a",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-hardcoded-claim-mapper",
+          "consentRequired": false,
+          "config": {
+            "claim.name": "tenant_id",
+            "claim.value": "tenant-a",
+            "jsonType.label": "String",
+            "id.token.claim": "false",
+            "access.token.claim": "true"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "docflow-m2m-b",
+      "name": "Tenant B ERP M2M Client",
+      "enabled": true,
+      "publicClient": false,
+      "secret": "${env.DOCFLOW_M2M_B_SECRET}",
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true,
+      "defaultClientScopes": [
+        "documents:read",
+        "documents:write"
+      ],
+      "protocolMappers": [
+        {
+          "name": "hardcoded-tenant-b",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-hardcoded-claim-mapper",
+          "consentRequired": false,
+          "config": {
+            "claim.name": "tenant_id",
+            "claim.value": "tenant-b",
+            "jsonType.label": "String",
+            "id.token.claim": "false",
+            "access.token.claim": "true"
+          }
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "clerk-a",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "clerk-a@docflow.local",
+      "firstName": "Alice",
+      "lastName": "TenantA",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "${env.DOCFLOW_DEV_USER_PASSWORD}",
+          "temporary": false
+        }
+      ],
+      "attributes": {
+        "tenant_id": [
+          "tenant-a"
+        ]
+      },
+      "realmRoles": [
+        "ApClerk",
+        "TenantAdmin"
+      ]
+    },
+    {
+      "username": "clerk-b",
+      "enabled": true,
+      "emailVerified": true,
+      "email": "clerk-b@docflow.local",
+      "firstName": "Bob",
+      "lastName": "TenantB",
+      "credentials": [
+        {
+          "type": "password",
+          "value": "${env.DOCFLOW_DEV_USER_PASSWORD}",
+          "temporary": false
+        }
+      ],
+      "attributes": {
+        "tenant_id": [
+          "tenant-b"
+        ]
+      },
+      "realmRoles": [
+        "ApClerk"
+      ]
+    }
+  ]
+}
