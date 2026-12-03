@@ -24,7 +24,20 @@
       "attributes": {
         "include.in.token.scope": "true",
         "display.on.consent.screen": "false"
-      }
+      },
+      "protocolMappers": [
+        {
+          "name": "docflow-api-audience",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "consentRequired": false,
+          "config": {
+            "included.custom.audience": "docflow-api",
+            "id.token.claim": "false",
+            "access.token.claim": "true"
+          }
+        }
+      ]
     },
     {
       "name": "documents:write",
@@ -105,7 +118,7 @@
       "name": "Tenant A ERP / k6 M2M Client",
       "enabled": true,
       "publicClient": false,
-      "secret": "${env.DOCFLOW_M2M_A_SECRET}",
+      "secret": "${DOCFLOW_M2M_A_SECRET}",
       "standardFlowEnabled": false,
       "implicitFlowEnabled": false,
       "directAccessGrantsEnabled": false,
@@ -135,7 +148,7 @@
       "name": "Tenant B ERP M2M Client",
       "enabled": true,
       "publicClient": false,
-      "secret": "${env.DOCFLOW_M2M_B_SECRET}",
+      "secret": "${DOCFLOW_M2M_B_SECRET}",
       "standardFlowEnabled": false,
       "implicitFlowEnabled": false,
       "directAccessGrantsEnabled": false,
@@ -172,7 +185,7 @@
       "credentials": [
         {
           "type": "password",
-          "value": "${env.DOCFLOW_DEV_USER_PASSWORD}",
+          "value": "${DOCFLOW_DEV_USER_PASSWORD}",
           "temporary": false
         }
       ],
@@ -196,7 +209,7 @@
       "credentials": [
         {
           "type": "password",
-          "value": "${env.DOCFLOW_DEV_USER_PASSWORD}",
+          "value": "${DOCFLOW_DEV_USER_PASSWORD}",
           "temporary": false
         }
       ],
