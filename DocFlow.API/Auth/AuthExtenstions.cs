@@ -13,8 +13,8 @@ namespace DocFlow.API.Auth
             IConfiguration configuration,
             IHostEnvironment environment)
         {
-            services.AddHttpContextAccessor();
-            services.AddScoped<ITenantContext, HttpTenantContext>();
+            services.AddScoped<TenantContext>();
+            services.AddScoped<ITenantContext>(sp => sp.GetRequiredService<TenantContext>());
             services.AddTransient<IClaimsTransformation, KeycloakClaimsTransformation>();
 
             services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)

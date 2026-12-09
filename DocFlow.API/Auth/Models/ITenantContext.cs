@@ -1,13 +1,18 @@
-﻿namespace DocFlow.API.Auth.Models
+namespace DocFlow.API.Auth.Models
 {
     public interface ITenantContext
     {
         string TenantId { get; }
     }
 
-    public sealed class HttpTenantContext(IHttpContextAccessor accessor) : ITenantContext
+    public sealed class TenantContext : ITenantContext
     {
-        public string TenantId => accessor.HttpContext?.User.FindFirst("tenant_id")?.Value ??
-                                    throw new UnauthorizedAccessException("Missing tenant_id claim");
+        private string? _tenantId;
+
+        public string TenantId
+        {
+            get => _tenantId ?? throw new InvalidOperationException("TenantId has not been resolved for the current request.");
+            internal set => _tenantId = value;
+        }
     }
 }
