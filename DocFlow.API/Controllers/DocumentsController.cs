@@ -1,6 +1,7 @@
 using System.Security.Cryptography;
 using Azure.Storage.Blobs;
 using Azure.Storage.Blobs.Models;
+using DocFlow.API.Contracts.Documents;
 using DocFlow.Domain.Abstractions;
 using DocFlow.Domain.Documents;
 using DocFlow.Infrastructure.Persistence;
@@ -136,15 +137,3 @@ public sealed class DocumentsController(
             doc.UpdatedAtUtc));
     }
 }
-
-public sealed record UploadDocumentResponse(Guid DocumentId, string Status, bool Duplicate);
-
-public sealed record DocumentStatusResponse(
-    Guid Id,
-    string FileName,
-    string ContentType,
-    long SizeBytes,
-    string Status,
-    string? FailureReason,
-    DateTimeOffset CreatedAtUtc,
-    DateTimeOffset UpdatedAtUtc);
