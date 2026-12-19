@@ -1,4 +1,5 @@
 using DocFlow.API.Auth;
+using DocFlow.Infrastructure.Persistence;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -11,6 +12,8 @@ builder.Services.AddOpenApi();
 builder.AddServiceDefaults();
 
 builder.Services.AddDocFlowAuth(builder.Configuration, builder.Environment);
+builder.AddNpgsqlDbContext<DocFlowDbContext>("docflow-db");
+builder.AddAzureBlobServiceClient("blobs");
 
 var app = builder.Build();
 
@@ -18,6 +21,10 @@ var app = builder.Build();
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+
+    using var scope = app.Services.CreateScope();
+    var db = scope.ServiceProvider.GetRequiredService<DocFlowDbContext>();
+    await db.Database.EnsureCreatedAsync();
 }
 
 app.UseHttpsRedirection();

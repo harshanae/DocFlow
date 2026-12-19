@@ -1,10 +1,7 @@
+using DocFlow.Domain.Abstractions;
+
 namespace DocFlow.API.Auth.Models
 {
-    public interface ITenantContext
-    {
-        string TenantId { get; }
-    }
-
     public sealed class TenantContext : ITenantContext
     {
         private string? _tenantId;

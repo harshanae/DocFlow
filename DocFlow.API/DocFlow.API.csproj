@@ -18,6 +18,8 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\DocFlow.Domain\DocFlow.Domain.csproj" />
+    <ProjectReference Include="..\DocFlow.Infrastructure\DocFlow.Infrastructure.csproj" />
     <ProjectReference Include="..\DocFlow.ServiceDefaults\DocFlow.ServiceDefaults.csproj" />
   </ItemGroup>
 
