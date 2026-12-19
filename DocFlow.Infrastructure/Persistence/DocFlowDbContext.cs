@@ -12,6 +12,7 @@ public sealed class DocFlowDbContext (
     private readonly ITenantContext _tenantContext = tenantContext;
     public DbSet<Document> Documents => Set<Document>();
     public DbSet<OutboxMessage> OutboxMessages => Set<OutboxMessage>();
+    public DbSet<ProcessedMessage> ProcessedMessages => Set<ProcessedMessage>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
