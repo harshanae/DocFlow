@@ -1,5 +1,6 @@
 using DocFlow.API.Auth;
 using DocFlow.Infrastructure.Persistence;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -12,7 +13,10 @@ builder.Services.AddOpenApi();
 builder.AddServiceDefaults();
 
 builder.Services.AddDocFlowAuth(builder.Configuration, builder.Environment);
-builder.AddNpgsqlDbContext<DocFlowDbContext>("docflow-db");
+builder.Services.AddDbContext<DocFlowDbContext>(options =>
+    options.UseNpgsql(builder.Configuration.GetConnectionString("docflow-db")));
+
+builder.EnrichNpgsqlDbContext<DocFlowDbContext>();
 builder.AddAzureBlobServiceClient("blobs");
 
 var app = builder.Build();

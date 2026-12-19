@@ -1,9 +1,11 @@
 using System.Security.Cryptography;
+using System.Text.Json;
 using Azure.Storage.Blobs;
 using Azure.Storage.Blobs.Models;
 using DocFlow.API.Contracts.Documents;
 using DocFlow.Domain.Abstractions;
 using DocFlow.Domain.Documents;
+using DocFlow.Domain.Outbox;
 using DocFlow.Infrastructure.Persistence;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -95,6 +97,17 @@ public sealed class DocumentsController(
 
         // 4. Persist metadata row (handle concurrent duplicate race via Postgres 23505)
         db.Documents.Add(doc);
+        var outboxMessage = new OutboxMessage(
+                "DocumentUploaded",
+                JsonSerializer.Serialize(
+                    new {
+                        doc.Id,
+                        doc.TenantId,
+                        doc.BlobName,
+                        doc.ContentType
+                    }));
+        db.OutboxMessages.Add(outboxMessage);
+
         try
         {
             await db.SaveChangesAsync(ct);

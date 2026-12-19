@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.IdentityModel.Tokens;
-using DocFlow.Infrastructure.Persistence;
+using DocFlow.Domain.Abstractions;
 
 namespace DocFlow.API.Auth
 {

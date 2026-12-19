@@ -1,5 +1,6 @@
 using DocFlow.Domain.Abstractions;
 using DocFlow.Domain.Documents;
+using DocFlow.Domain.Outbox;
 using Microsoft.EntityFrameworkCore;
 
 namespace DocFlow.Infrastructure.Persistence;
@@ -10,6 +11,7 @@ public sealed class DocFlowDbContext (
 {
     private readonly ITenantContext _tenantContext = tenantContext;
     public DbSet<Document> Documents => Set<Document>();
+    public DbSet<OutboxMessage> OutboxMessages => Set<OutboxMessage>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
