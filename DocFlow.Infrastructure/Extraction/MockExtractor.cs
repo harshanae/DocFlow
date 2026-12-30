@@ -1,4 +1,4 @@
-﻿using DocFlow.Domain.Abstractions;
+using DocFlow.Domain.Abstractions;
 using DocFlow.Domain.Extraction;
 using Microsoft.Extensions.Logging;
 
