@@ -1,6 +1,7 @@
 <Solution>
   <Project Path="DocFlow.API/DocFlow.API.csproj" />
   <Project Path="DocFlow.AppHost/DocFlow.AppHost.csproj" />
+  <Project Path="DocFlow.DataGen/DocFlow.DataGen.csproj" Id="a895068e-9692-4e10-b1cf-0765eb8ec714" />
   <Project Path="DocFlow.Domain/DocFlow.Domain.csproj" />
   <Project Path="DocFlow.Infrastructure/DocFlow.Infrastructure.csproj" />
   <Project Path="DocFlow.ServiceDefaults/DocFlow.ServiceDefaults.csproj" Id="bbcb5a44-2208-402b-91ac-76a81de12bcf" />
