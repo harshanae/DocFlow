@@ -1,5 +1,9 @@
 using DocFlow.API.Auth;
+using DocFlow.Domain.Abstractions;
+using DocFlow.Infrastructure.Messaging;
+using DocFlow.Infrastructure.Outbox;
 using DocFlow.Infrastructure.Persistence;
+using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -12,8 +16,14 @@ builder.Services.AddOpenApi();
 builder.AddServiceDefaults();
 
 builder.Services.AddDocFlowAuth(builder.Configuration, builder.Environment);
-builder.AddNpgsqlDbContext<DocFlowDbContext>("docflow-db");
+builder.Services.AddDbContext<DocFlowDbContext>(options =>
+    options.UseNpgsql(builder.Configuration.GetConnectionString("docflow-db")));
+
+builder.EnrichNpgsqlDbContext<DocFlowDbContext>();
 builder.AddAzureBlobServiceClient("blobs");
+builder.AddRabbitMQClient("rabbitmq");
+builder.Services.AddSingleton<IMessageBus, RabbitMqMessageBus>();
+builder.Services.AddHostedService<OutboxRelay>();
 
 var app = builder.Build();
 
