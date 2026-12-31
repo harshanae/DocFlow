@@ -8,7 +8,6 @@ using DocFlow_Worker.Tenant;
 using Microsoft.EntityFrameworkCore;
 using RabbitMQ.Client;
 using RabbitMQ.Client.Events;
-using System.Reflection.PortableExecutable;
 using System.Text.Json;
 
 namespace DocFlow_Worker;
@@ -26,6 +25,7 @@ public class Worker(
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
     {
         await using var channel = await connection.CreateChannelAsync(cancellationToken: stoppingToken);
+        
         await channel.QueueDeclareAsync(
             queue: RabbitMqMessageBus.QueueName,
             durable: true,
@@ -50,6 +50,7 @@ public class Worker(
         );
 
         var consumer = new AsyncEventingBasicConsumer(channel);
+        
         consumer.ReceivedAsync += async (_, ea) => await HandleMessageAsync(channel, ea, stoppingToken);
 
         await channel.BasicConsumeAsync(
